@@ -41,40 +41,6 @@ export interface Publication {
 
 export const projectsData: Project[] = [
   {
-    id: "classtrack",
-    title: { id: "ClassTrack", en: "ClassTrack" },
-    category: "Web Development",
-    shortDescription: {
-      id: "Aplikasi untuk urusan administrasi sekolah: absensi, SPP, data siswa, PPDB, sampai akses orang tua.",
-      en: "An app for school admin work: attendance, tuition, student records, admissions, and parent access."
-    },
-    image: "/classtrack.jpg",
-    overview: {
-      id: "Saya buat supaya satu aplikasi bisa dipakai banyak sekolah, dengan data yang tetap terpisah. Admin, guru, siswa, dan orang tua punya menu masing-masing.",
-      en: "Built so many schools can share one app while their data stays separate. Admins, teachers, students, and parents each get their own menus."
-    },
-    keyFeatures: {
-      id: [
-        "Absensi QR dan kode kelas dengan cek lokasi",
-        "SPP dan cicilan, bukti transfer, serta kuitansi",
-        "Data siswa, guru, kelas, dan wali kelas",
-        "Website sekolah dan PPDB online",
-        "Portal orang tua",
-        "Laporan PDF dan Excel"
-      ],
-      en: [
-        "QR and class-code attendance with location check",
-        "Tuition installments, transfer proofs, and receipts",
-        "Student, teacher, class, and homeroom records",
-        "School website and online admissions",
-        "Parent portal",
-        "PDF and Excel reports"
-      ]
-    },
-    technologies: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "Alpine.js"],
-    githubUrl: "https://github.com/dafirfirman/classtrack"
-  },
-  {
     id: "techacademy",
     title: {
       id: "TechAcademy - Platform Belajar Koding & AI",
@@ -206,6 +172,41 @@ export const projectsData: Project[] = [
     },
     technologies: ["Flutter", "PHP", "MySQL", "REST APIs"],
     githubUrl: "https://github.com/dafirfirman/barberon-app"
+  },
+  {
+    id: "classtrack",
+    title: { id: "ClassTrack", en: "ClassTrack" },
+    category: "Web Development",
+    shortDescription: {
+      id: "Aplikasi untuk urusan administrasi sekolah: absensi, SPP, data siswa, PPDB, sampai akses orang tua.",
+      en: "An app for school admin work: attendance, tuition, student records, admissions, and parent access."
+    },
+    image: "/classtrack.jpg",
+    overview: {
+      id: "Saya buat supaya satu aplikasi bisa dipakai banyak sekolah, dengan data yang tetap terpisah. Admin, guru, siswa, dan orang tua punya menu masing-masing.",
+      en: "Built so many schools can share one app while their data stays separate. Admins, teachers, students, and parents each get their own menus."
+    },
+    keyFeatures: {
+      id: [
+        "Absensi QR dan kode kelas dengan cek lokasi",
+        "SPP dan cicilan, bukti transfer, serta kuitansi",
+        "Data siswa, guru, kelas, dan wali kelas",
+        "Website sekolah dan PPDB online",
+        "Portal orang tua",
+        "Laporan PDF dan Excel"
+      ],
+      en: [
+        "QR and class-code attendance with location check",
+        "Tuition installments, transfer proofs, and receipts",
+        "Student, teacher, class, and homeroom records",
+        "School website and online admissions",
+        "Parent portal",
+        "PDF and Excel reports"
+      ]
+    },
+    technologies: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "Alpine.js"],
+    demoUrl: "https://classtrack.web.id/demo",
+    githubUrl: "https://github.com/dafirfirman/classtrack"
   }
 ];
 

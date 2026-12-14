@@ -19,7 +19,7 @@ export const copy = {
       label: "Tentang",
       title: "Sedikit tentang saya",
       desc1: "Saya lulusan Teknik Informatika Unika Santo Thomas, sekarang lanjut S2 di USU. Untuk tesis, saya meneliti cara mendeteksi serangan DDoS dengan machine learning.",
-      desc2: "Di SMK Yapim Biru-Biru saya mengajar Koding, Kecerdasan Artifisial, dan Pemrograman Dasar. Di luar jam mengajar, biasanya saya ngoding aplikasi sendiri, salah satunya ClassTrack.",
+      desc2: "Di SMK Yapim Biru-Biru saya mengajar Koding, Kecerdasan Artifisial, dan Pemrograman Dasar.",
       downloadCVBtn: "Unduh CV",
     },
     skills: {
@@ -35,7 +35,7 @@ export const copy = {
     },
     projects: {
       label: "Proyek",
-      title: "Yang sudah saya buat",
+      title: "Proyek",
       subtitle: "",
       sourceCode: "GitHub",
       liveDemo: "Coba demo",
@@ -107,7 +107,7 @@ export const copy = {
       label: "About",
       title: "A bit about me",
       desc1: "I studied Informatics at Unika Santo Thomas and I'm now doing a Master's at USU. My thesis looks at detecting DDoS attacks with machine learning.",
-      desc2: "At SMK Yapim Biru-Biru I teach Coding, Artificial Intelligence, and Basic Programming. Outside class I usually work on my own apps, ClassTrack being one of them.",
+      desc2: "At SMK Yapim Biru-Biru I teach Coding, Artificial Intelligence, and Basic Programming.",
       downloadCVBtn: "Download CV",
     },
     skills: {
@@ -123,7 +123,7 @@ export const copy = {
     },
     projects: {
       label: "Projects",
-      title: "Things I've built",
+      title: "Projects",
       subtitle: "",
       sourceCode: "GitHub",
       liveDemo: "Try the demo",

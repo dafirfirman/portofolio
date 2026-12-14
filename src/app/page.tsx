@@ -35,26 +35,16 @@ const extra = {
     aboutTitle: "Tentang saya",
     aboutText: "Guru SMK, mahasiswa S2, dan suka bikin aplikasi.",
     aboutLink: "Kenalan",
-    workTitle: "Lagi dikerjakan",
-    workText: "ClassTrack, aplikasi administrasi sekolah.",
-    workLink: "Lihat proyek",
     follow: "Temukan saya",
     down: "Gulir ke proyek",
-    visit: "Buka di GitHub",
-    others: "Proyek lainnya",
   },
   en: {
     hello: "Hi, I'm Firman Damai Zebua.",
     aboutTitle: "About me",
     aboutText: "Vocational teacher, Master's student, and someone who likes making apps.",
     aboutLink: "More",
-    workTitle: "Working on",
-    workText: "ClassTrack, a school admin app.",
-    workLink: "Browse projects",
     follow: "Find me",
     down: "Scroll to projects",
-    visit: "Open on GitHub",
-    others: "Other projects",
   },
 };
 
@@ -100,7 +90,6 @@ export default function Home() {
 
   const c = t[lang];
   const x = extra[lang];
-  const [featured, ...others] = projectsData;
   const marqueeItems = c.skills.groups.flatMap((g) => g.items);
   const navKeys = ["about", "projects", "publications", "journey", "services", "contact"] as const;
 
@@ -159,7 +148,7 @@ export default function Home() {
       >
         <div className="wrap flex h-16 items-center justify-between gap-4">
           <a href="#top" className="flex items-center gap-2 text-lg font-bold">
-            firman<span className="caret -ml-1" aria-hidden="true" />
+            firman
           </a>
           <nav className="hidden items-center gap-7 text-sm lg:flex">
             {navKeys.map((k) => (
@@ -206,7 +195,6 @@ export default function Home() {
                 <span className="line-mask">
                   <span style={{ ["--d" as string]: "0.25s" }}>
                     <Rotator words={c.hero.phrases} />
-                    <span className="caret" aria-hidden="true" />
                   </span>
                 </span>
               </h1>
@@ -235,11 +223,6 @@ export default function Home() {
                 <a href="#about" className="link mt-4">{x.aboutLink} <ArrowRight size={14} /></a>
               </div>
               <div className="py-7">
-                <h2 className="side-title">{x.workTitle}</h2>
-                <p className="muted mt-3 text-sm leading-relaxed">{x.workText}</p>
-                <a href="#projects" className="link mt-4">{x.workLink} <ArrowRight size={14} /></a>
-              </div>
-              <div className="py-7">
                 <h2 className="side-title mb-2">{x.follow}</h2>
                 <Socials lang={lang} />
               </div>
@@ -262,41 +245,14 @@ export default function Home() {
         <section id="projects" className="wrap py-24">
           <h2 className="h2">{c.projects.title}</h2>
 
-          <article className="mt-12">
-            <a href={featured.githubUrl} target="_blank" rel="noopener noreferrer" className="shot aspect-[16/9]">
-              <Image src={featured.image} alt={featured.title[lang]} fill sizes="(min-width: 1280px) 76rem, 100vw" />
-            </a>
-            <div className="mt-8 grid gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-6">
-                <h3 className="text-2xl font-bold">{featured.title[lang]}</h3>
-                <p className="muted mt-4 max-w-lg leading-relaxed">{featured.shortDescription[lang]}</p>
-                <p className="muted mt-4 text-sm">{featured.technologies.join(", ")}</p>
-                <div className="mt-7 flex flex-wrap items-center gap-5">
-                  <a href={featured.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                    {x.visit} <ArrowUpRight size={16} />
-                  </a>
-                  <button onClick={() => setSelected(featured)} className="link">
-                    {c.projects.detail} <ArrowRight size={14} />
-                  </button>
-                </div>
-              </div>
-              <ul className="lg:col-span-6">
-                {featured.keyFeatures[lang].map((f) => (
-                  <li key={f} className="hair border-b py-3 first:border-t">{f}</li>
-                ))}
-              </ul>
-            </div>
-          </article>
-
-          <h3 className="mt-24 text-lg font-bold">{x.others}</h3>
-          <ul className="mt-6">
-            {others.map((p) => (
+          <ul className="mt-8">
+            {projectsData.map((p) => (
               <li key={p.id} className="proj hair grid items-center gap-5 border-t py-6 last:border-b sm:grid-cols-[13rem_1fr_auto] sm:gap-8">
                 <button onClick={() => setSelected(p)} className="shot aspect-[2/1]" aria-label={`${c.projects.detail}: ${p.title[lang]}`}>
                   <Image src={p.image} alt="" fill sizes="(min-width: 640px) 13rem, 100vw" />
                 </button>
                 <div>
-                  <h4 className="text-lg font-bold leading-snug">{p.title[lang]}</h4>
+                  <h3 className="text-lg font-bold leading-snug">{p.title[lang]}</h3>
                   <p className="muted mt-1 max-w-xl text-sm leading-relaxed">{p.shortDescription[lang]}</p>
                   <p className="muted mt-2 text-xs">{p.technologies.join(" / ")}</p>
                 </div>
