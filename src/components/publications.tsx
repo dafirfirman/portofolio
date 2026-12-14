@@ -17,7 +17,7 @@ export function PublicationsSection({ lang }: { lang: "id" | "en" }) {
       <div className="space-y-12 lg:col-span-8">
         {publicationsData.map((pub) => (
           <article key={pub.id}>
-            <h3 className="text-xl font-bold leading-snug sm:text-2xl">{pub.title}</h3>
+            <h3 className="text-lg font-bold leading-snug">{pub.title}</h3>
             <p className="muted mt-3 text-sm">
               {c.authors}: {pub.authors}, {pub.year}
             </p>

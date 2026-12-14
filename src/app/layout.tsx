@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Space_Grotesk } from "next/font/google";
+import { Courier_Prime } from "next/font/google";
 import "./globals.css";
 
-const font = Space_Grotesk({ subsets: ["latin"], variable: "--font-main", display: "swap" });
+const font = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"], variable: "--font-main", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Firman Damai Zebua | Web & Mobile Developer",

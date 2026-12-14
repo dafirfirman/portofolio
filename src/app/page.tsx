@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import {
-  ArrowRight, ArrowUpRight, ChevronDown, Code2, AlertCircle, Send,
+  ArrowRight, ArrowUpRight, ChevronDown, AlertCircle, Send,
   Menu, X, Sun, Moon, Download, Copy,
 } from "lucide-react";
 import { FaLinkedin, FaYoutube, FaGithub, FaWhatsapp } from "react-icons/fa";
@@ -33,27 +33,27 @@ const extra = {
   id: {
     hello: "Halo, saya Firman Damai Zebua.",
     aboutTitle: "Tentang saya",
-    aboutText: "Guru Koding & AI di SMK dan mahasiswa S2 Teknik Informatika USU.",
-    aboutLink: "Selengkapnya",
-    workTitle: "Karya saya",
-    workText: "ClassTrack, sistem manajemen sekolah, serta aplikasi mobile dan web lainnya.",
+    aboutText: "Guru SMK, mahasiswa S2, dan suka bikin aplikasi.",
+    aboutLink: "Kenalan",
+    workTitle: "Lagi dikerjakan",
+    workText: "ClassTrack, aplikasi administrasi sekolah.",
     workLink: "Lihat proyek",
-    follow: "Ikuti saya",
+    follow: "Temukan saya",
     down: "Gulir ke proyek",
-    visit: "Kunjungi ClassTrack",
+    visit: "Buka di GitHub",
     others: "Proyek lainnya",
   },
   en: {
     hello: "Hi, I'm Firman Damai Zebua.",
     aboutTitle: "About me",
-    aboutText: "Coding & AI teacher at a vocational school and Informatics Master's student at USU.",
-    aboutLink: "Learn more",
-    workTitle: "My work",
-    workText: "ClassTrack, a school management system, plus other mobile and web apps.",
+    aboutText: "Vocational teacher, Master's student, and someone who likes making apps.",
+    aboutLink: "More",
+    workTitle: "Working on",
+    workText: "ClassTrack, a school admin app.",
     workLink: "Browse projects",
-    follow: "Follow me",
+    follow: "Find me",
     down: "Scroll to projects",
-    visit: "Visit ClassTrack",
+    visit: "Open on GitHub",
     others: "Other projects",
   },
 };
@@ -159,8 +159,7 @@ export default function Home() {
       >
         <div className="wrap flex h-16 items-center justify-between gap-4">
           <a href="#top" className="flex items-center gap-2 text-lg font-bold">
-            <Code2 size={22} className="accent" aria-hidden="true" />
-            Firman Damai
+            firman<span className="caret -ml-1" aria-hidden="true" />
           </a>
           <nav className="hidden items-center gap-7 text-sm lg:flex">
             {navKeys.map((k) => (
@@ -186,7 +185,7 @@ export default function Home() {
       {menuOpen && (
         <div className="fixed inset-0 z-40 flex flex-col gap-5 px-6 pt-24" style={{ background: "var(--bg)" }}>
           {navKeys.map((k) => (
-            <a key={k} href={`#${k}`} onClick={() => setMenuOpen(false)} className="text-3xl font-bold">
+            <a key={k} href={`#${k}`} onClick={() => setMenuOpen(false)} className="text-2xl font-bold">
               {c.nav[k]}
             </a>
           ))}
@@ -207,6 +206,7 @@ export default function Home() {
                 <span className="line-mask">
                   <span style={{ ["--d" as string]: "0.25s" }}>
                     <Rotator words={c.hero.phrases} />
+                    <span className="caret" aria-hidden="true" />
                   </span>
                 </span>
               </h1>
@@ -250,7 +250,7 @@ export default function Home() {
         <div className="marquee" aria-hidden="true">
           <div className="marquee-track">
             {[...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, i) => (
-              <span key={`${item}-${i}`} className="marquee-item text-2xl font-semibold">
+              <span key={`${item}-${i}`} className="marquee-item text-base">
                 <span>{item}</span>
                 <span className="accent">✦</span>
               </span>
@@ -261,19 +261,18 @@ export default function Home() {
         {/* PROJECTS */}
         <section id="projects" className="wrap py-24">
           <h2 className="h2">{c.projects.title}</h2>
-          <p className="muted mt-3 max-w-lg">{c.projects.subtitle}</p>
 
           <article className="mt-12">
-            <a href={featured.demoUrl} target="_blank" rel="noopener noreferrer" className="shot aspect-[16/9]">
+            <a href={featured.githubUrl} target="_blank" rel="noopener noreferrer" className="shot aspect-[16/9]">
               <Image src={featured.image} alt={featured.title[lang]} fill sizes="(min-width: 1280px) 76rem, 100vw" />
             </a>
             <div className="mt-8 grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-6">
-                <h3 className="text-3xl font-bold sm:text-4xl">{featured.title[lang]}</h3>
+                <h3 className="text-2xl font-bold">{featured.title[lang]}</h3>
                 <p className="muted mt-4 max-w-lg leading-relaxed">{featured.shortDescription[lang]}</p>
                 <p className="muted mt-4 text-sm">{featured.technologies.join(", ")}</p>
                 <div className="mt-7 flex flex-wrap items-center gap-5">
-                  <a href={featured.demoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                  <a href={featured.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                     {x.visit} <ArrowUpRight size={16} />
                   </a>
                   <button onClick={() => setSelected(featured)} className="link">
@@ -289,40 +288,26 @@ export default function Home() {
             </div>
           </article>
 
-          <h3 className="mt-24 text-2xl font-bold">{x.others}</h3>
-          <div className="mt-10 space-y-16">
-            {others.map((p, i) => (
-              <article key={p.id} className="grid items-center gap-7 lg:grid-cols-12 lg:gap-12">
-                <button
-                  onClick={() => setSelected(p)}
-                  className={`shot aspect-[2/1] lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}
-                  aria-label={`${c.projects.detail}: ${p.title[lang]}`}
-                >
-                  <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 44rem, 100vw" />
+          <h3 className="mt-24 text-lg font-bold">{x.others}</h3>
+          <ul className="mt-6">
+            {others.map((p) => (
+              <li key={p.id} className="proj hair grid items-center gap-5 border-t py-6 last:border-b sm:grid-cols-[13rem_1fr_auto] sm:gap-8">
+                <button onClick={() => setSelected(p)} className="shot aspect-[2/1]" aria-label={`${c.projects.detail}: ${p.title[lang]}`}>
+                  <Image src={p.image} alt="" fill sizes="(min-width: 640px) 13rem, 100vw" />
                 </button>
-                <div className="lg:col-span-5">
-                  <h4 className="text-2xl font-bold leading-tight">{p.title[lang]}</h4>
-                  <p className="muted mt-3 leading-relaxed">{p.shortDescription[lang]}</p>
-                  <p className="muted mt-3 text-sm">{p.technologies.join(", ")}</p>
-                  <div className="mt-6 flex flex-wrap gap-6">
-                    <button onClick={() => setSelected(p)} className="link">
-                      {c.projects.detail} <ArrowRight size={14} />
-                    </button>
-                    {p.demoUrl && (
-                      <a href={p.demoUrl} target="_blank" rel="noopener noreferrer" className="link">
-                        {c.projects.liveDemo} <ArrowUpRight size={14} />
-                      </a>
-                    )}
-                    {p.githubUrl && (
-                      <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="link">
-                        <FaGithub size={14} /> {c.projects.sourceCode}
-                      </a>
-                    )}
-                  </div>
+                <div>
+                  <h4 className="text-lg font-bold leading-snug">{p.title[lang]}</h4>
+                  <p className="muted mt-1 max-w-xl text-sm leading-relaxed">{p.shortDescription[lang]}</p>
+                  <p className="muted mt-2 text-xs">{p.technologies.join(" / ")}</p>
                 </div>
-              </article>
+                <div className="flex flex-wrap gap-5 sm:flex-col sm:items-end sm:gap-3">
+                  <button onClick={() => setSelected(p)} className="link">{c.projects.detail}</button>
+                  {p.demoUrl && <a href={p.demoUrl} target="_blank" rel="noopener noreferrer" className="link">{c.projects.liveDemo}</a>}
+                  {p.githubUrl && <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="link">{c.projects.sourceCode}</a>}
+                </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
         {/* ABOUT + SKILLS */}
@@ -364,7 +349,7 @@ export default function Home() {
               {c.journey.items.map((item) => (
                 <li key={item.role} className="hair grid gap-3 border-t py-7 first:border-t-0 first:pt-0 sm:grid-cols-[10rem_3rem_1fr] sm:gap-5">
                   <span className="muted text-sm">{item.period}</span>
-                  <span className="flex h-12 w-12 items-center justify-center rounded bg-white p-1.5">
+                  <span className="flex h-12 w-12 items-center justify-center rounded bg-white p-1.5 grayscale">
                     <Image src={item.logo} alt="" width={36} height={36} className="object-contain" />
                   </span>
                   <div>
@@ -399,7 +384,7 @@ export default function Home() {
             <div className="lg:col-span-5">
               <h2 className="h2">{c.contact.title}</h2>
               <p className="muted mt-5 max-w-sm">{c.contact.subtitle}</p>
-              <p className="mt-8 text-2xl font-bold">{WA_NUMBER_DISPLAY}</p>
+              <p className="mt-8 text-lg font-bold">{WA_NUMBER_DISPLAY}</p>
               <div className="mt-5 flex flex-wrap items-center gap-5">
                 <a href={waLink(lang)} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                   <FaWhatsapp size={16} /> {c.contact.chatWABtn}
@@ -412,7 +397,7 @@ export default function Home() {
             <div className="lg:col-span-7">
               {formStatus === "success" ? (
                 <div role="status">
-                  <h3 className="text-2xl font-bold">{c.contact.successTitle}</h3>
+                  <h3 className="text-xl font-bold">{c.contact.successTitle}</h3>
                   <p className="muted mt-3 max-w-sm">{c.contact.successDesc}</p>
                   <button onClick={() => setFormStatus("idle")} className="btn btn-line mt-6">
                     {c.contact.sendAnother}
@@ -517,7 +502,7 @@ export default function Home() {
         <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/75 p-4" onClick={() => setSelected(null)}>
           <div role="dialog" aria-modal="true" aria-label={selected.title[lang]} className="modal-panel p-6 sm:p-8" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start justify-between gap-4">
-              <h3 className="text-2xl font-bold leading-tight sm:text-3xl">{selected.title[lang]}</h3>
+              <h3 className="text-xl font-bold leading-tight">{selected.title[lang]}</h3>
               <button onClick={() => setSelected(null)} className="icon-btn shrink-0" aria-label="Close" autoFocus>
                 <X size={20} />
               </button>
@@ -525,16 +510,7 @@ export default function Home() {
             <div className="shot mt-6 aspect-[16/9]">
               <Image src={selected.image} alt="" fill sizes="42rem" />
             </div>
-            {[
-              [c.modal.overview, selected.overview[lang]],
-              [c.modal.problem, selected.problemStatement[lang]],
-              [c.modal.solution, selected.proposedSolution[lang]],
-            ].map(([h, body]) => (
-              <div key={h} className="mt-6">
-                <h4 className="font-bold">{h}</h4>
-                <p className="muted mt-1 leading-relaxed">{body}</p>
-              </div>
-            ))}
+            <p className="muted mt-6 leading-relaxed">{selected.overview[lang]}</p>
             <h4 className="mt-6 font-bold">{c.modal.features}</h4>
             <ul className="muted mt-2 list-disc space-y-1 pl-5">
               {selected.keyFeatures[lang].map((f) => <li key={f}>{f}</li>)}
