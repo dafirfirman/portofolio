@@ -1,22 +1,96 @@
 @import "tailwindcss";
 
-@layer base {
-  body {
-    font-family: var(--font-sans-custom), sans-serif;
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; background: #1c1e23; font-family: var(--font-main), system-ui, sans-serif; }
+
+@layer components {
+  .pf {
+    --bg: #1c1e23; --band: #17191d; --fg: #ffffff; --muted: #adb1ba;
+    --line: rgba(255, 255, 255, 0.11); --accent: #0b63e5; --accent-text: #5a9bff;
+    background: var(--bg); color: var(--fg); min-height: 100vh; overflow-x: clip;
   }
-  
-  /* Menerapkan font mewah (Recoleta/Rose vibe) pada semua Heading */
-  h1, h2, h3, h4 {
-    font-family: var(--font-serif-custom), serif;
+  .pf[data-theme="light"] {
+    --bg: #f7f8fa; --band: #eceef2; --fg: #15171b; --muted: #555a64;
+    --line: rgba(21, 23, 27, 0.14); --accent-text: #0a57c9;
   }
+  .pf ::selection { background: var(--accent); color: #fff; }
+  .pf :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+  .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.5rem; }
+  .muted { color: var(--muted); }
+  .accent { color: var(--accent-text); }
+  .hair { border-color: var(--line); }
+  .h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+  .rule { display: block; width: 5rem; height: 4px; background: var(--fg); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.8rem 1.35rem; border-radius: 4px; font-size: 0.92rem; font-weight: 600; transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #0950bd; }
+  .btn-line { border: 1px solid var(--line); }
+  .btn-line:hover { border-color: var(--fg); }
+  .link {
+    display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; font-size: 0.92rem;
+    padding-bottom: 0.2rem; border-bottom: 1px solid var(--line); transition: border-color 0.2s;
+  }
+  .link:hover { border-color: var(--fg); }
+  .icon-btn { display: inline-flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; border-radius: 4px; }
+  .icon-btn:hover { background: var(--line); }
+
+  .field {
+    width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line);
+    padding: 0.75rem 0; font-size: 1rem; color: var(--fg); outline: none;
+  }
+  .field::placeholder { color: var(--muted); opacity: 0.75; }
+  .field:focus { border-bottom-color: var(--accent-text); }
+
+  /* Hero */
+  .hero { position: relative; display: flex; flex-direction: column; padding-top: 7rem; }
+  .hero-title { font-size: clamp(2.6rem, 4.9vw, 4.1rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; }
+  .hero-photo { position: relative; width: min(100%, 27rem); margin: 2.5rem auto 0; aspect-ratio: 720 / 898; }
+  .hero-photo img {
+    object-fit: contain; object-position: bottom;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  }
+  .side-title { font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .scroll-dot { display: inline-flex; width: 4.5rem; height: 4.5rem; border-radius: 50%; align-items: center; justify-content: center; background: var(--accent); color: #fff; }
+  @media (min-width: 1024px) {
+    .hero { height: clamp(42rem, 100svh, 52rem); padding-top: 4rem; }
+    .hero-grid { position: relative; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .hero-photo { position: absolute; bottom: 0; left: 53%; height: 90%; width: auto; margin: 0; transform: translateX(-50%); }
+    .hero-text { position: relative; z-index: 2; width: 32rem; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45); }
+    .hero-side { position: relative; z-index: 2; width: 14.5rem; }
+  }
+  .pf[data-theme="light"] .hero-text { text-shadow: 0 0 18px var(--bg), 0 0 6px var(--bg); }
+
+  .line-mask { display: block; overflow: hidden; padding-bottom: 0.08em; }
+  .line-mask > span { display: block; transform: translateY(112%); animation: rise 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: var(--d, 0s); }
+  .rot {
+    display: inline-block; color: var(--accent-text); animation: rotIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em;
+    text-decoration-color: color-mix(in srgb, var(--accent-text) 45%, transparent);
+  }
+
+  /* Strip teknologi berjalan */
+  .marquee { overflow: hidden; background: var(--band); border-block: 1px solid var(--line); }
+  .marquee-track { display: flex; width: max-content; animation: marquee 34s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-item { display: inline-flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.1rem 1.1rem 0; white-space: nowrap; }
+
+  .shot { position: relative; display: block; width: 100%; overflow: hidden; border-radius: 6px; }
+  .shot img { object-fit: cover; }
+
+  .modal-panel { width: 100%; max-width: 42rem; max-height: 90vh; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
 }
 
-/* Menyembunyikan garis scrollbar global & modal tapi tetap bisa digulir */
-html, body {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
+@keyframes rise { to { transform: translateY(0); } }
+@keyframes rotIn { from { opacity: 0; transform: translateY(0.5em); filter: blur(6px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
 
-html::-webkit-scrollbar, body::-webkit-scrollbar {
-  display: none;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pf *, .pf *::before, .pf *::after { animation: none !important; transition: none !important; }
+  .line-mask > span { transform: none; }
 }

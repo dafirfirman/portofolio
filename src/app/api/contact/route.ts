@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-// Inisialisasi Resend dengan Environment Variable
-const resend = new Resend(process.env.RESEND_API_KEY);
+const escapeHtml = (v: string) =>
+  v.replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
 
 export async function POST(req: Request) {
   try {
@@ -53,6 +53,14 @@ export async function POST(req: Request) {
     }
 
     // 5. Pengiriman Email via Resend
+    // Dibuat di sini agar build tidak gagal saat RESEND_API_KEY belum diatur.
+    if (!process.env.RESEND_API_KEY) {
+      return NextResponse.json(
+        { error: "Form belum aktif. Silakan hubungi lewat WhatsApp." },
+        { status: 503 }
+      );
+    }
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const data = await resend.emails.send({
       from: "Portofolio <onboarding@resend.dev>",
       to: ["zebuaf2@gmail.com"],
@@ -61,11 +69,11 @@ export async function POST(req: Request) {
       html: `
         <div style="font-family: sans-serif; padding: 20px; line-height: 1.6; color: #333;">
           <h2 style="color: #2563eb; border-bottom: 2px solid #eee; padding-bottom: 8px;">Pesan Baru dari Website Portofolio</h2>
-          <p><strong>Nama Pengirim:</strong> ${name.trim()}</p>
-          <p><strong>Email Pengirim:</strong> ${email.trim()}</p>
-          <p><strong>Subjek:</strong> ${subject.trim()}</p>
+          <p><strong>Nama Pengirim:</strong> ${escapeHtml(name.trim())}</p>
+          <p><strong>Email Pengirim:</strong> ${escapeHtml(email.trim())}</p>
+          <p><strong>Subjek:</strong> ${escapeHtml(subject.trim())}</p>
           <div style="background-color: #f8fafc; border-left: 4px solid #2563eb; padding: 15px; margin-top: 15px; border-radius: 4px;">
-            <p style="margin: 0; whitespace: pre-wrap;">${message.trim()}</p>
+            <p style="margin: 0; white-space: pre-wrap;">${escapeHtml(message.trim())}</p>
           </div>
           <hr style="border: none; border-top: 1px solid #eee; margin-top: 25px;" />
           <p style="font-size: 12px; color: #64748b;">Pesan ini dikirim otomatis melalui Form Kontak di portofolio Anda.</p>

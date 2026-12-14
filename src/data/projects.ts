@@ -49,6 +49,48 @@ export interface Publication {
 
 export const projectsData: Project[] = [
   {
+    id: "classtrack",
+    title: { id: "ClassTrack", en: "ClassTrack" },
+    category: "Web Development",
+    shortDescription: {
+      id: "Sistem informasi manajemen sekolah untuk SD, SMP, SMA, dan SMK. Absensi, SPP, data siswa, PPDB online, dan portal orang tua ada dalam satu tempat.",
+      en: "A school management system for elementary to vocational high schools. Attendance, tuition, student records, online admissions, and a parent portal in one place."
+    },
+    image: "/classtrack.jpg",
+    overview: {
+      id: "ClassTrack adalah aplikasi SaaS multi-tenant: satu instalasi melayani banyak sekolah, dan data tiap sekolah terpisah. Admin, guru, siswa, dan orang tua melihat menu sesuai perannya.",
+      en: "ClassTrack is a multi-tenant SaaS app: one installation serves many schools, with each school's data kept separate. Admins, teachers, students, and parents see menus for their own role."
+    },
+    problemStatement: {
+      id: "Absensi, tagihan SPP, dan data siswa di sekolah sering dicatat terpisah, sehingga rekap lambat dan orang tua sulit memantau.",
+      en: "Schools often track attendance, tuition bills, and student records separately, which slows reporting and leaves parents in the dark."
+    },
+    proposedSolution: {
+      id: "Membangun satu platform berbasis Laravel dengan absensi QR yang mengecek lokasi, tagihan yang bisa dicicil, dan portal untuk orang tua.",
+      en: "Built a single Laravel platform with location-checked QR attendance, installment billing, and a parent portal."
+    },
+    keyFeatures: {
+      id: [
+        "Absensi QR dan kode kelas dengan cek lokasi",
+        "SPP dan cicilan, bukti transfer, serta kuitansi",
+        "Data siswa, guru, kelas, dan wali kelas",
+        "Website sekolah dan PPDB online",
+        "Portal orang tua",
+        "Laporan PDF dan Excel"
+      ],
+      en: [
+        "QR and class-code attendance with location check",
+        "Tuition installments, transfer proofs, and receipts",
+        "Student, teacher, class, and homeroom records",
+        "School website and online admissions",
+        "Parent portal",
+        "PDF and Excel reports"
+      ]
+    },
+    technologies: ["Laravel", "PHP", "MySQL", "Tailwind CSS", "Alpine.js"],
+    demoUrl: "https://classtrack.web.id"
+  },
+  {
     id: "techacademy",
     title: {
       id: "TechAcademy - Platform Belajar Koding & AI",
